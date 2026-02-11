@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hug Day Special 💞</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at bottom, #0d1b2a, #000814);
+    color: white;
+    text-align: center;
+}
+
+/* Cinematic Intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    letter-spacing: 2px;
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* Main Container */
+.container {
+    display: none;
+    padding-top: 8vh;
+}
+
+/* Couple Name Glow */
+.names {
+    font-size: 24px;
+    margin-bottom: 10px;
+    animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4e88; }
+    to { text-shadow: 0 0 25px #ff99bb; }
+}
+
+/* Hug Image */
+.hug-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.hug-img {
+    width: 260px;
+    animation: pulse 2s infinite;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+/* Sparkle Glow */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: sparkleAnim 1.5s infinite alternate;
+}
+@keyframes sparkleAnim {
+    from { opacity: 0.3; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.05); }
+}
+
+/* Rose Petals */
+.petal {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Screen Shake */
+@keyframes shake {
+    0% { transform: translate(2px,2px); }
+    25% { transform: translate(-2px,-3px); }
+    50% { transform: translate(3px,2px); }
+    75% { transform: translate(-1px,-2px); }
+    100% { transform: translate(0,0); }
+}
+.shake {
+    animation: shake 0.4s;
+}
+
+/* Firework Hearts */
+.fire {
+    position: absolute;
+    font-size: 20px;
+    animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) scale(2);
+        opacity: 0;
+    }
+}
+
+/* Quotes */
+.quote {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 60px;
+    padding: 0 20px;
+}
+
+/* Final Message */
+.final {
+    font-size: 30px;
+    margin-top: 15px;
+    opacity: 0;
+    transition: opacity 2s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro" onclick="startPage()">
+    Tap to Enter the Night of Love 🌙✨
+</div>
+
+<div class="container" id="main">
+
+<div class="names">Vinod 💞 Keerthi</div>
+<h2>Happy Hug Day 🤗</h2>
+
+<div class="hug-wrapper">
+    <img src="hug.png" class="hug-img" onclick="hugEffect(event)">
+</div>
+
+<div class="quote" id="quote"></div>
+<div class="final" id="finalMsg">I LOVE YOU ❤️</div>
+
+</div>
+
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* Start Page */
+function startPage(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("main").style.display="block";
+    document.getElementById("bgMusic").play();
+}
+
+/* Stars */
+for(let i=0;i<100;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    star.style.animationDuration=(Math.random()*2+1)+"s";
+    document.body.appendChild(star);
+}
+
+/* Sparkles around hug */
+for(let i=0;i<12;i++){
+    let sparkle=document.createElement("div");
+    sparkle.className="sparkle";
+    sparkle.style.top=(Math.random()*250)+"px";
+    sparkle.style.left=(Math.random()*250)+"px";
+    document.querySelector(".hug-wrapper").appendChild(sparkle);
+}
+
+/* Rose petals */
+function createPetal(){
+    let petal=document.createElement("div");
+    petal.className="petal";
+    petal.innerHTML="🌹";
+    petal.style.left=Math.random()*100+"vw";
+    petal.style.animationDuration=(Math.random()*5+5)+"s";
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),10000);
+}
+setInterval(createPetal,400);
+
+/* Hug Quotes */
+const quotes = [
+"When I hug you, I feel safe 🤍",
+"Your arms are my favorite place 💞",
+"A hug from you fixes everything 🌸",
+"In your hug, I find my forever 🫶"
+];
+
+let q = 0;
+function typeQuote(text, i=0){
+    if(i < text.length){
+        document.getElementById("quote").innerHTML += text.charAt(i);
+        setTimeout(()=>typeQuote(text, i+1),40);
+    }
+}
+
+function showNextQuote(){
+    document.getElementById("quote").innerHTML="";
+    typeQuote(quotes[q]);
+    q = (q+1)%quotes.length;
+}
+setInterval(showNextQuote,4000);
+
+/* Hug Tap Effects */
+function hugEffect(e){
+
+    document.body.classList.add("shake");
+    setTimeout(()=>document.body.classList.remove("shake"),400);
+
+    for(let i=0;i<25;i++){
+        let fire=document.createElement("div");
+        fire.className="fire";
+        fire.innerHTML="💖";
+        fire.style.left=e.clientX+"px";
+        fire.style.top=e.clientY+"px";
+        fire.style.setProperty('--x',(Math.random()*300-150)+"px");
+        fire.style.setProperty('--y',(Math.random()*300-150)+"px");
+        document.body.appendChild(fire);
+        setTimeout(()=>fire.remove(),1000);
+    }
+
+    setTimeout(()=>{
+        document.getElementById("finalMsg").style.opacity="1";
+    },1500);
+}
+
+/* Start first quote */
+showNextQuote();
+
+</script>
+
+</body>
+</html>
